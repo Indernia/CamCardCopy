@@ -105,3 +105,14 @@ One entry per archived OpenSpec change: change name, what the AI generated, what
   - The first full run lost two UI runners to start-up timeouts (load average 786 while five simulator clones booted). With the user's approval, the project test command now caps workers with `-parallel-testing-worker-count 3`.
   - Deferred to the milestone audit: CardHolder header icons positioned with `.offset`.
 - **Test results:** targeted in the worktree, every suite green on the final code in separate runs. Full suite on `main` after the merge with the project's exact command (now with 3 workers): 132 passed, 0 failed (76 unit + 56 UI), `** TEST SUCCEEDED **` in 1216 s.
+
+## Reference update from screen recording (2026-11-26)
+
+- **Generated:** a project skill, `camcard-video-states`, that splits a screen recording into its stable screens with ffmpeg, flags revisits, makes contact sheets and suggests the closest reference screenshot. It checks the real CamCard app against `reference/` (reference mode) or a clone against it (review mode). Opus ran it on `ScreenRecording_11-26-2026 11-19-32_1.MP4` (fresh install, logged out, CamCard 8.66.0, 3:47) and labelled all 94 screens in `reference/video-captures/ScreenRecording_11-26-2026_11-19-32_1/states.md`.
+- **Corrected:**
+  - 13 missing states captured: P00-S02, P01-S02, P01-S03, P02-S03, P02-S05, P03-S03, P04-S02 (three phases, a/b/c), P05-S02, P05-S05, P05-S06, P06-S02.
+  - 11 new states: P00-S04/05/06 (splash, onboarding, tracking prompt), P01-S12 (sync sign-in reminder), P02-S07 (High Accuracy sign-in sheet), P03-S07 (iOS limited picker), P06-S03 (recognition feedback sheet), P21-S02/03 (first-launch paywall, limited offer), P30-S04/05 (AI Templates popup, AI Transcription).
+  - State diagram rebuilt as Launch, Navigation shell, CardHolder and Scan flow. "Capture, card detected → Edit Card" and "Card Saved Done → CardHolder" confirmed; first launch now starts at the splash, not Home.
+  - Findings: Basic OCR errors are shown uncorrected ("Ofkafor"); the camera counter is the High Accuracy quota; the camera keeps the last mode; permissions are asked on first use; Home never lists scanned cards; the group picker after Save is off by default.
+  - Inferred, not verified: X on the camera landing on CardHolder for a scan started from Home; whether the camera auto-captures.
+- **Test results:** no app code changed. Cross-check: every screenshot named in observations.md exists and every file in `reference/screenshots/` is referenced; every diagram state has an observations row; all four diagrams parse and render in Mermaid 11. Raw frames (56 MB) are kept out of git.
