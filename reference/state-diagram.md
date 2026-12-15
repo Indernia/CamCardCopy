@@ -65,6 +65,14 @@ stateDiagram-v2
   P01_S03 --> P01_S12: pull down to sync, logged out
   P01_S12 --> P01_S03: Cancel
   P01_S12 --> P20_S01: Sign in (not yet captured)
+  P01_S02 --> P09_S01: tap card row
+  P01_S03 --> P09_S01: tap card row
+  P09_S01 --> P01_S03: back
+  P01_S03 --> P01_S13: swipe row left
+  P01_S13 --> P09_S05: Delete
+  P09_S05 --> P01_S03: Cancel
+  P09_S05 --> P01_S03: Delete Card, cards remain
+  P09_S05 --> P01_S01: Delete Card, last card (not yet captured)
 ```
 
 ## Scan flow

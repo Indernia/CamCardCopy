@@ -2,7 +2,7 @@
 
 Reference environment: see `environment.md`. Navigation flow: see `state-diagram.md`.
 
-Sources: bare times (11.17.57) are the 2026-11-05 screenshot captures. "video 11-19-32 mm:ss" is `ScreenRecording_11-26-2026 11-19-32_1.MP4` (fresh install, logged out, CamCard 8.66.0), labelled frame by frame in `video-captures/ScreenRecording_11-26-2026_11-19-32_1/states.md`.
+Sources: bare times (11.17.57) are the 2026-11-05 screenshot captures. "video 11-19-32 mm:ss" is `ScreenRecording_11-26-2026 11-19-32_1.MP4` (fresh install, logged out, CamCard 8.66.0), labelled frame by frame in `video-captures/ScreenRecording_11-26-2026_11-19-32_1/states.md`. "video 11-55-24 mm:ss" is `ScreenRecording_11-26-2026 11-55-24_1.MP4` (CamCard 8.66.0, photo-library imports of the dataset photos, Card Details and swipe delete).
 
 ## ID convention
 
@@ -27,6 +27,7 @@ Scope values: **In** = must replicate; **Partial** = replicate the listed part o
 | P01-S02 | P01-S02_cardholder-one-card.png | video 11-19-32 01:37 | CardHolder with one card. Header "All Cards 1" with Group and Manage buttons, date section header "2026-11-26", row: card thumbnail, name "Daniel Ofkafor" (as recognized), ••• | In (T12) |
 | P01-S03 | P01-S03_cardholder-many.png | video 11-19-32 02:30 | CardHolder with two cards, "All Cards 2", one date section, newest first. Row: thumbnail, name, job title, company, •••. Only 2 cards: sort order across dates not yet seen | In (T12, T18) |
 | P01-S12 | P01-S12_sync-signin-reminder.png | video 11-19-32 02:32 | Pull down on the list: "Pull down to sync data / Last Synced Never", then alert "Reminder: To access data across multi devices, please sign in", Cancel / Sign in | Reference |
+| P01-S13 | P01-S13_row-swipe-actions.png | video 11-55-24 01:02 | CardHolder row swiped left: grey "Note" and red "Delete" buttons at the row's right edge, the row content shifted left. List header "All Cards 3", Group, Manage, date header, rows with ••• | In (T17) |
 | P02-S01 | P02-S01_camera-basic-single.png | 11.23.06 | Camera, Basic mode, Single selected. Modes: Batch, Multiple, Single, QR Code. Close (X), ••• menu, card frame, "Tap to light up", Album, shutter, counter "5" | In (T02, T04) |
 | P02-S02 | P02-S02_camera-high-accuracy.png | 11.23.02 | Camera, High Accuracy mode. Hint "Please move lens closer to card". Only Batch and Single offered | Partial: hint text; High Accuracy mode likely premium |
 | P02-S03 | P02-S03_camera-permission-prompt.png | video 11-19-32 00:35 | iOS camera alert over CardHolder on first scan tap: "Allow 'CamCard' to access your camera?" "To take photos of business cards, we request your allowance for accessing your camera", Don't Allow / Allow | In (T03) |
@@ -47,6 +48,8 @@ Scope values: **In** = must replicate; **Partial** = replicate the listed part o
 | P06-S03 | P06-S03_recognition-feedback.png | video 11-19-32 02:24 | Sheet over Card Saved after the second (High Accuracy) save: "Has the new AI recognition feature improved the scan accuracy?", 4 radio options, "Other reasons" field, Submit disabled until chosen | Out |
 | P07-S01 | P07-S01_add-to-group.png | 11.24.17 | "Add to group": Cancel / Confirm, search "Enter group name", "New a Group", "Ungrouped" checked, suggestions VIP, Customer, Supplier, Partner, Industry Peer. Toggle "Show group settings when saving cards" (on) with tooltip | In (T16) |
 | P08-S01 | P08-S01_note.png | 11.24.22 | "Note": auto entry "Card Saved 2026-11-05 11:23", "From: Taking photo". Button "Create new memo" | In (notes) |
+| P09-S01 | P09-S01_card-details.png | video 11-55-24 00:57, 01:22 | "Card Details": back, star, •••. Header card on a dark band: initials avatar ("DO"), name, job title, company (when stored); first phone number with a phone icon and the address with a pin icon. Actions "Phone", "Address", "Note", "Edit". CC assistant panel. Rows "Ungrouped" › and "Note: 11/26/2026 From: Other" ›. Contact rows with type labels ("+13125550187 / Mobile" with a message icon, "dan.okafor@mailbox.example / Work Email"; for Sofia Marchetti every number labelled "Work Tel"). Blue "Share Card" button at the bottom | In (T13) |
+| P09-S05 | P09-S05_delete-reminder.png | video 11-55-24 01:03, 01:06 | Alert over CardHolder after "Delete": title "Reminder", message "The business cards have not been synced yet. The data will not be restored once deleted. Confirm to delete the card?", buttons "Cancel" (blue) / "Delete Card" (red). Delete Card removes the row and "All Cards" counts down (3 → 2 → 1) | In (T17) |
 | P10-S01 | P10-S01a_settings-top.png, P10-S01b_settings-scrolled.png | 11.18.12, 11.18.20 | Settings root, logged out (two scroll positions) | Out |
 | P11-S01 | P11-S01_settings-general.png | 11.18.31 | Settings › General: New cards autosaved to Contacts Off, Font Size, Recognition Languages, Show group settings when saving cards (off), Save Card Image (off), Sort Order "First, Last", Display Order "First, Last", Clear your space, App Lock | Reference |
 | P12-S01 | P12-S01_settings-language.png | 11.18.36 | Language setting, System Default checked | Reference |
@@ -103,11 +106,9 @@ Not observed yet. Any spec based on these rows must mark its behavior as ASSUMPT
 | P07-S03 | P07-S03_group-selected.png | Group checked | Pick a group | T16 |
 | P08-S02 | P08-S02_new-memo.png | Memo editor | Create new memo | Notes |
 | P08-S03 | P08-S03_note-with-memo.png | Timeline with user memo | Save a memo | Notes, T18 |
-| P09-S01 | P09-S01_card-detail.png | Card detail | Tap a card | T13 |
 | P09-S02 | P09-S02_card-edit.png | Edit mode | Edit on detail | T14 |
 | P09-S03 | P09-S03_original-image.png | Full-screen card image | Tap image | T13 |
 | P09-S04 | P09-S04_more-menu.png | Detail ••• menu | Tap ••• | — |
-| P09-S05 | P09-S05_delete-confirm.png | Delete confirmation | Delete | T17 |
 | P09-S06 | P09-S06_tap-phone.png | Phone tap action | Tap phone | T13 |
 | P09-S07 | P09-S07_tap-email.png | Email tap action | Tap email | T13 |
 | P09-S08 | P09-S08_tap-website.png | Website tap action | Tap website | T13 |
@@ -134,6 +135,9 @@ Not observed yet. Any spec based on these rows must mark its behavior as ASSUMPT
 - Fresh-install launch: splash (P00-S04) → onboarding (P00-S05) → paywall (P21-S02) → X → Home with the tracking prompt (P00-S06).
 - Crop (P05-S06) is reached from the button on the card image in Edit Card. Done returns to Edit Card with the cropped image.
 - Unverified: closing the camera with X at 03:26 seemed to land on CardHolder although that scan started from Home.
+
+- CamCard's Card Details shows the stored address next to a pin in the header; for Daniel Okafor (photo-library run) that was "Okafor Electric", because recognition had put the company in the address. Its "•••" menu, its Edit screen and what the contact rows open were not captured.
+- Deleting from CardHolder is a left swipe on the row, then the P09-S05 "Reminder" alert. No undo.
 
 ## Open questions
 
